@@ -1,5 +1,7 @@
 # Fart Machine One — recorded CC0 audio
 
+Copied from the original project. The files it names are in the [`samples`](https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One/tree/5e49a21/samples) folder there; the plugin holds the finished sounds in `SampleBank.h`.
+
 These ten samples derive from creator-described real recordings published under CC0 on their individual Freesound pages. Attribution is retained for provenance. Original downloaded bytes are preserved in `source-originals/`. Selected WAVs listed below are under `bank-inputs/`.
 
 License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Verified on 2026-10-22.

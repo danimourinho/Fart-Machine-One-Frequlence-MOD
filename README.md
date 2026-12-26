@@ -1,199 +1,92 @@
-> **This is a fork with a MOD port.** It adds Frequlence 1.0.6, a guitar, bass and MIDI version of Fart Machine One for the MOD Dwarf, Duo and Duo X, ported by HLG Audio Labs, in the [`mod`](mod) folder: [how to install and play it](mod/README.md), [`frequlence.mk` for the MOD builder](mod/frequlence.mk). Everything outside that folder is the original FM-1 firmware, unchanged except for this note. The original project is [adamcharleswilsonmusic-code/Fart-Machine-One](https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One).
->
-> ![Frequlence on MOD](mod/images/frequlence.gif)
+# Frequlence for MOD
 
-# Fart Machine One
+Based on [Fart Machine One](https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One) by adamcharleswilsonmusic-code. Ported by HLG Audio Labs. This is a modified version, not the original.
+This repository holds only the MOD port; for the FM-1 firmware, go to the original.
 
-Turns your M-VAVE FM-1 into a questionable musical instrument. Ten real recorded CC0
-farts, reverb, delay, and a 16-step sequencer. Finally, a productive use for wind
-instruments.
+![Frequlence on MOD](mod/images/frequlence.gif)
 
-![Fart Machine One screen](docs/images/screen-playing.png)
+Play a guitar or bass, one note at a time, or a MIDI keyboard, and every note sets off its own fart, lower towards C and higher towards B. You choose which.
+For the MOD Dwarf, Duo X and Duo. It installs next to Fart Machine One, whose ten recordings, effects,
+loop and animated screen it uses.
 
-## Install: from download to first fart
+## Install
 
-You do **not** need to build the firmware. You will need:
+1. Connect the MOD over USB and open https://builder.mod.audio/buildroot in Chrome.
+2. Upload [`frequlence.mk`](mod/frequlence.mk) (keep the filename: the builder matches it against the recipe's contents),
+   wait for the build, press **Install**. The plugin was first called Fart Tracker; its bundle and internal ID
+   keep that name, so saved pedalboards still work and an install replaces the older versions.
+3. Put **Frequlence** first in the pedalboard, before any drive, chorus or reverb. Instrument in, two outputs out.
+   For a keyboard or pads, connect their MIDI input to the plugin's MIDI jack. No instrument is needed then.
 
-- An **M-VAVE FM-1** and a USB cable that carries data.
-- A computer with **Python 3** installed. If needed, get it from
-  [python.org](https://www.python.org/downloads/).
-- The two downloads listed below, from the same release.
+## Setting up
 
-This is replacement firmware for the FM-1. Installation replaces its current
-firmware. Keep the USB cable connected until installation and restart finish.
-This CC0 audio update is built and tested locally. Installation and hardware
-verification are separate from the host/browser checks recorded with the release.
-
-### 1. Download the firmware and source
-
-Open **Releases** on this repository's GitHub page and open the release you want.
-Under **Assets**, download:
-
-- **fart-machine-one.fwsc** — the ready-to-install firmware.
-- **fart-machine-one-source.zip** — the source, samples and installation tool.
-
-Extract the source ZIP. Find the folder containing `README.md`,
-`requirements-install.txt` and the `tools` folder. Copy `fart-machine-one.fwsc`
-into that same folder. Leave the firmware file as `.fwsc`; do not unzip it.
-
-### 2. Open a terminal in that folder
-
-**macOS:** Open Terminal, type `cd ` (including the space), drag the extracted
-folder from Finder into Terminal, then press Return.
-
-**Windows:** Open the extracted folder in File Explorer, click its address bar,
-type `cmd`, then press Enter. The Windows commands below are for Command Prompt.
-
-**Linux:** Open a terminal in the extracted folder using your file manager, or
-use `cd` to move into it.
-
-### 3. Set up the installer
-
-Run these lines one at a time.
-
-**macOS / Linux:**
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-install.txt
-```
-
-**Windows (Command Prompt):**
-
-```bat
-py -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r requirements-install.txt
-```
-
-Keep this terminal window open for the remaining steps.
-
-### 4. Connect and check your FM-1
-
-Connect the FM-1 by USB. Close your DAW, MIDI utilities and browser tabs that
-might be using its MIDI connection. Then run:
-
-```sh
-python tools/fm1_install.py --info
-```
-
-The installer should report the FM-1's identity and MIDI port. This command
-only checks the connection; it does not install anything.
-
-### 5. Install
-
-```sh
-python tools/fm1_install.py fart-machine-one.fwsc
-```
-
-Read the confirmation prompt, check that it is the intended device, and type
-`y` to continue. Wait for the update and restart to finish. Successful completion
-reports that the FM-1 runs **FM-1_703**. You can run the `--info` command again
-to check.
-
-### 6. Make something regrettable
-
-Start with the volume low and press a key. Tap **REC**, play a few sounds, then
-tap **REC** again to hear the loop without adding notes. Turn the four effect
-knobs to add reverb and delay. Press **PLAY** to stop, or hold **REC** for one
-second to clear the loop.
-
-**Your loop stays in memory only. Turning the FM-1 off clears it.**
-
-### If something goes wrong
-
-| Problem | What to try |
-| --- | --- |
-| Python command not found | Install Python 3, reopen the terminal and return to the source folder. On Windows, use the `py` command shown above. |
-| `requirements-install.txt` or the installer cannot be found | Check that your terminal is in the folder containing this README and `tools`. |
-| Firmware file cannot be found | Put `fart-machine-one.fwsc` beside this README and check its filename. |
-| No FM-1 found | Try a USB data cable and close other apps using MIDI. The error lists the MIDI input names it can see. |
-| Multiple MIDI devices | Add `--port "part of the FM-1 port name"` to the command, using the actual name reported on your computer. |
-| Interrupted update; FM-1 still in update mode | Run the same install command again to finish the update. |
-| Dependency installation fails | Keep the error text and include your operating system and Python version when asking for help. |
-
-The [short installation guide](INSTALL.md) has the compact command sequence.
-For developers, [BUILDING.md](BUILDING.md) explains building from source.
+- Switch **GUITAR / BASS** to what you are playing. Bass reaches down to a five-string's low B and takes a little longer.
+- **IN** lights when you are loud enough to track. If it stays dark, raise **Sensitivity**; if it lights on its own, lower it.
+- To change what a note plays, tap it in the top row. Then tap a sound (or OFF) and a tuning: ORIGINAL or any of the
+  twelve notes. You hear each choice. Tap the note again when you are done.
+- Every note starts tuned to itself. The choices are saved with the pedalboard.
+- The keyboard at the bottom plays the notes as they are set, with the mouse or by touch; drag the mouse to slide along it.
+  It also shows what you play on your instrument.
 
 ## Controls
 
-| Control | Behavior |
+| Control | What it does |
 | --- | --- |
-| All 27 keys | Play a full one-shot sample immediately, whether stopped, playing or recording. Ten sounds repeat across the keys. |
-| PLAY | Start the loop from step 1, or stop playback and recording, silence all voices/effect tails and clear puffs. Stopping retains the loop. |
-| REC — tap and release | Start recording from step 1 if stopped. During playback, turn overdubbing on/off without restarting. Turning recording off leaves playback running. |
-| REC — hold 1 second | Clear the whole loop, stop and silence everything. Releasing after a clear does not start recording. Tempo/effects stay unchanged. |
-| SELECT | Tempo, 40–240 BPM, one BPM per detent; starts at 120. |
-| KNOB 1 | Reverb amount. |
-| KNOB 2 | Delay amount. |
-| KNOB 3 | Delay time, 80–500 ms. |
-| KNOB 4 | Delay repeats/feedback, 0–70%. |
-| MASTER | Volume. |
+| Instrument | Guitar or Bass |
+| Sensitivity | How quiet a note can be: from -25 dBFS at 0 to -65 dBFS at 100 |
+| Dry | How much of your instrument is heard. 0 = only the farts |
+| C to B | The sound each note plays, in every octave, or Off |
+| C tuning to B tuning | What that sound is tuned to, or Original for the recording as it is |
+| Fart, Sound | For a footswitch: plays a sound in turn, a chosen one, or a random one |
+| Play, Rec, Clear loop, Tempo | One bar of sixteenths; Rec captures what you play. Hold the face's REC for a second to clear it |
+| Reverb, Delay, Time, Repeats, Volume | As on Fart Machine One |
+| Key | The key of the face's keyboard being pressed; the face uses it |
+| Pad | The pad being pressed, plus 10 times its tuning; the face uses it |
 
-One bar of 16 sixteenth-notes. Recording snaps to the nearest step. Different
-sounds can share a step; recording the same sound again on the same step updates
-its velocity rather than duplicating it. Repeated keyboard copies of one sample
-share that stored sound. A live tap is heard immediately; a tap quantized ahead
-joins loop playback on the next circuit, avoiding a second near-immediate echo.
-Eight audio voices are available, with oldest-voice replacement if more overlap.
+Switched off, the instrument passes through unchanged.
 
-The bottom line shows STOP / PLAY / REC, tempo and the current step while running.
-The four effect values remain visible while the cartoon and status strip animate. PLAY lights when running, REC
-lights when recording, and PLAY uses its red LED during recording.
+## MIDI
 
-**The one pattern lives in RAM. Power-off/reboot clears it.** No song mode,
-multi-pattern storage, lane editing or synth engines. Musical controls not listed
-above are unused. Hardware calibration, boot recovery and update shortcuts remain.
+Every MIDI note, on any channel, plays what its note key is set to, sound and tuning, in every octave. Velocity sets the
+level, chords work, and there is no tracking delay. It plays alongside the guitar or bass, and Rec captures both.
+"All notes off" and "all sound off" stop everything. To move a knob or switch with a controller, use MOD's own MIDI learn.
 
-MIDI channel 1 notes 53–79 play/record the corresponding keys with velocity;
-note-off does not shorten the sample. CC120/123 stop transport and silence sound
-without erasing the loop. MIDI clock sync is not implemented.
+## Tuning
 
-## Sounds and names
+A tuned sound is the recording itself, played slower or faster like tape, so it keeps its character. F#, the middle
+of the scale, leaves it untouched; C is six semitones lower and longer, B five higher and shorter. The steps are exact
+semitones, but the recordings have no steady pitch of their own, so a tuned sound follows the melody rather than
+matching a tuner. It is the same in every octave. The loop remembers the tuning of what it records.
 
-The ten samples are TOOT, TRUMP, PFFT, RASPBERRY, WIND, FLATULENCE,
-BOTTOM BURP, AIR BISCUIT, RIPPER and SBD, cycling in that order across all 27 keys.
-They are actual recordings published by their creators under CC0 1.0. Full
-unchanged downloads are in `samples/source-originals/`; the selected mono PCM16
-excerpts used for the bank are in `samples/bank-inputs/`. Creator/source links,
-original and derived SHA256 hashes, and exact selection/processing details are
-recorded in `samples/SOURCE-MANIFEST.json` and `samples/ATTRIBUTION.md`.
-Compressed originals retain their original quality limits after PCM conversion.
-The code's GPL licence is separate from the recordings' CC0 dedication.
-The excerpts total 5.698163 seconds; their compiled bank is 251,292 bytes.
+## How well it tracks
 
-To reproduce the bank without altering source WAVs:
+`mod/tests/test_recordings.py`, with recordings of real instruments, one note after another at 2.5 and 6.7 notes a second:
 
-```sh
-python3 tools/import_samples.py samples/bank-inputs --names samples/display_names.json --provenance samples/SOURCE-MANIFEST.json
-```
+| | Right note | Heard after (median) | 90% within |
+| --- | --- | --- | --- |
+| Electric guitar | 100% | 25 ms | 33 ms |
+| Electric bass | 98 to 100% | 45 to 47 ms | 67 ms |
+| Acoustic guitar | 90 to 92% | 36 to 44 ms | 63 ms |
+| Notes overlapping by 60 ms | 86 to 92% | 31 to 67 ms | 95 ms |
 
-Importer accepts 1–27 PCM16 mono/stereo WAVs at 8–192 kHz, converts to 22,050 Hz
-mono, removes DC, limits excessive peaks and applies brief boundary fades.
-Compiled audio budget: 320 KiB, about 7.4 seconds of unique audio; no automatic
-truncation. `--map mapping.json` optionally specifies 27 source basenames;
-`--names names.json` supplies distinct readable display labels up to 20 ASCII
-characters. Names affect metadata only. `--provenance` copies supplied credits/licences only when every WAV filename and SHA256 match; stale metadata fails without replacing the bank. Generic imports without provenance retain their unspecified-licence notice. Tests use a separate generated fixture, which is not shipped as the instrument bank.
+It follows one note at a time: chords usually play nothing, and strings left ringing into each other cause
+missed or extra notes. The wait is the note itself: a low E has to swing twice before its pitch can be told.
 
-## Build, test, preview and provenance
+## Source
 
-See BUILDING.md. `tests/run_tests.sh` includes sanitized playback/FX/UI/sequencer
-checks and platform tests. Additional actual-bank timing/stress/browser tests and
-screenshots are under `tests/fmo/`; generated results go under `build/`.
+The source, its layout and the tests are described in [`mod/README.md`](mod/README.md).
 
-This GPL-3.0-only fork is based on FoMni commit
-`405ef41aef75f7e70afd6decc01505df07c708e9`, with the Felucca-derived HAL, USB,
-audio, flash/loader and recovery support retained. Original cartoon/puff geometry
-was drawn from scratch in `firmware/src/app/cartoon.h`; no downloaded/copied
-character sprites or existing character reference were used. Inherited code and
-the licensed Terminus font remain credited separately. See LICENSING.md and
-`docs/ARTWORK-PROVENANCE.md`.
+## Changes
 
-Package identity: **FM-1_703**. See [BUILDING.md](BUILDING.md) for the source build
-and [LICENSING.md](LICENSING.md) for code, audio and third-party notices.
-Native/browser CPU figures are not an FM-1 timing measurement.
+- 1.0.6: the name is now spelled Frequlence. The recipe is now `frequlence.mk`; the plugin itself did not change with it.
+- 1.0.5: a keyboard on the face.
+- 1.0.4: renamed FREQULENCE, with credits and the HLG logo on the face.
+- 1.0.3: MIDI input.
+- 1.0.2: tuning shifts the real recording instead of rebuilding it, which made all sounds alike.
+- 1.0.1: each note's sound can be tuned to any note, or left as recorded. OFF has its own pad.
+- 1.0.0: first version.
 
-## Inspiration
+## Licence
 
-Fart Machine One was partly inspired by [Tooty Loop](https://cannice.itch.io/tooty-loop), a game-jam project I worked on with my friend Candice (cannice) for the GMTK Game Jam 2025. Candice led the idea and game development, and I contributed the sound work. Big thanks to her for the original spark—go give Tooty Loop a toot!
+GPL-3.0-only, like Fart Machine One ([`LICENSE`](LICENSE)). The HLG logo belongs to HLG Audio Labs. The recordings are CC0 ([sources and creators](mod/docs/SAMPLES-ATTRIBUTION.md)).
+Other credits: [`LICENSES.txt`](mod/bundle/fart-tracker.lv2/LICENSES.txt). The playbook's tools are MIT.
