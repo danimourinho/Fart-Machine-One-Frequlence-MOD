@@ -1,3 +1,7 @@
+> **This is a fork with a MOD port.** It adds Frequlence 1.0.6, a guitar, bass and MIDI version of Fart Machine One for the MOD Dwarf, Duo and Duo X, ported by HLG Audio Labs, in the [`mod`](mod) folder: [how to install and play it](mod/README.md), [`frequlence.mk` for the MOD builder](mod/frequlence.mk). Everything outside that folder is the original FM-1 firmware, unchanged except for this note. The original project is [adamcharleswilsonmusic-code/Fart-Machine-One](https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One).
+>
+> ![Frequlence on MOD](mod/images/frequlence.gif)
+
 # Fart Machine One
 
 Turns your M-VAVE FM-1 into a questionable musical instrument. Ten real recorded CC0

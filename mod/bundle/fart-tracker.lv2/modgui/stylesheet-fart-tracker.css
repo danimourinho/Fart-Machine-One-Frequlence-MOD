@@ -1,0 +1,220 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Positions match art/make_face.py. */
+.fart-tracker{{{cns}}} {
+    position: absolute;
+    width: 740px;
+    height: 708px;
+    background: url(/resources/background.png{{{ns}}}) no-repeat;
+    background-size: 740px 708px;
+}
+.fart-tracker{{{cns}}} .fmo-screen {
+    position: absolute;
+    left: 28px;
+    top: 82px;
+    width: 240px;
+    height: 240px;
+    z-index: 20;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+.fart-tracker{{{cns}}} .fmo-knob {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    z-index: 25;
+    cursor: pointer;
+    background: url(/resources/knob.png{{{ns}}}) no-repeat 0 0;
+    background-size: auto 64px;
+}
+.fart-tracker{{{cns}}} .fmo-button {
+    position: absolute;
+    top: 308px;
+    width: 108px;
+    height: 36px;
+    border-radius: 10px;
+    z-index: 25;
+    cursor: pointer;
+}
+.fart-tracker{{{cns}}} .fmo-instrument { left: 326px; }
+.fart-tracker{{{cns}}} .fmo-play { left: 446px; }
+.fart-tracker{{{cns}}} .fmo-rec { left: 566px; }
+.fart-tracker{{{cns}}} .fmo-lamp {
+    position: absolute;
+    left: 18px;
+    top: 9px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #25303e;
+    border-radius: 50%;
+    background: #c9c3ae;
+}
+.fart-tracker{{{cns}}} .fmo-play.lit .fmo-lamp { background: #3ecf6e; }
+.fart-tracker{{{cns}}} .fmo-rec.lit .fmo-lamp { background: #f0503c; }
+.fart-tracker{{{cns}}} .fmo-power { left: 676px; top: 390px; z-index: 20; }
+.fart-tracker{{{cns}}} .fmo-signal { left: 292px; top: 88px; z-index: 20; }
+.fart-tracker{{{cns}}} .fmo-signal.lit { background: #3ecf6e; }
+.fart-tracker{{{cns}}} .fmo-power.on { background: #f0503c; }
+.fart-tracker{{{cns}}} .fmo-pad {
+    position: absolute;
+    top: 460px;
+    width: 52px;
+    height: 56px;
+    border-radius: 10px;
+    z-index: 25;
+    cursor: pointer;
+}
+.fart-tracker{{{cns}}} .fmo-pad.lit { background: rgba(255, 176, 60, 0.45); }
+.fart-tracker{{{cns}}} .fmo-pad.down,
+.fart-tracker{{{cns}}} .fmo-button.down { background: rgba(37, 48, 62, 0.35); }
+.fart-tracker{{{cns}}} .fmo-footswitch {
+    position: absolute;
+    left: 657px;
+    top: 455px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    z-index: 25;
+    cursor: pointer;
+}
+.fart-tracker{{{cns}}} .fmo-pad.chosen { box-shadow: inset 0 0 0 4px #f0503c; }
+.fart-tracker{{{cns}}} .fmo-instrument:after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    width: 52px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(255, 160, 60, 0.45);
+}
+.fart-tracker{{{cns}}} .fmo-instrument.bass:after { left: 57px; width: 46px; }
+.fart-tracker{{{cns}}} .fmo-key {
+    position: absolute;
+    top: 356px;
+    width: 46px;
+    height: 80px;
+    border-radius: 9px;
+    z-index: 25;
+    cursor: pointer;
+}
+.fart-tracker{{{cns}}} .fmo-label {
+    position: absolute;
+    left: 1px;
+    top: 27px;
+    width: 44px;
+    height: 26px;
+    background: url(/resources/labels.png{{{ns}}}) no-repeat 0 0;
+    background-size: auto 26px;
+    pointer-events: none;
+}
+.fart-tracker{{{cns}}} .fmo-tuning {
+    position: absolute;
+    left: 1px;
+    top: 54px;
+    width: 44px;
+    height: 16px;
+    background: url(/resources/tunings.png{{{ns}}}) no-repeat 0 0;
+    background-size: auto 16px;
+    pointer-events: none;
+}
+.fart-tracker{{{cns}}} .fmo-sharp .fmo-label { background-image: url(/resources/labels-sharp.png{{{ns}}}); }
+.fart-tracker{{{cns}}} .fmo-key.lit { background: rgba(255, 160, 40, 0.55); }
+.fart-tracker{{{cns}}} .fmo-key.chosen { box-shadow: inset 0 0 0 4px #f0503c; }
+.fart-tracker{{{cns}}} .fmo-sensitivity { left: 318px; top: 98px; }
+.fart-tracker{{{cns}}} .fmo-dry { left: 420px; top: 98px; }
+.fart-tracker{{{cns}}} .fmo-reverb { left: 522px; top: 98px; }
+.fart-tracker{{{cns}}} .fmo-delay { left: 624px; top: 98px; }
+.fart-tracker{{{cns}}} .fmo-time { left: 318px; top: 206px; }
+.fart-tracker{{{cns}}} .fmo-repeats { left: 420px; top: 206px; }
+.fart-tracker{{{cns}}} .fmo-tempo { left: 522px; top: 206px; }
+.fart-tracker{{{cns}}} .fmo-volume { left: 624px; top: 206px; }
+.fart-tracker{{{cns}}} .fmo-key-0 { left: 24px; }
+.fart-tracker{{{cns}}} .fmo-key-1 { left: 75px; }
+.fart-tracker{{{cns}}} .fmo-key-2 { left: 126px; }
+.fart-tracker{{{cns}}} .fmo-key-3 { left: 177px; }
+.fart-tracker{{{cns}}} .fmo-key-4 { left: 228px; }
+.fart-tracker{{{cns}}} .fmo-key-5 { left: 279px; }
+.fart-tracker{{{cns}}} .fmo-key-6 { left: 330px; }
+.fart-tracker{{{cns}}} .fmo-key-7 { left: 381px; }
+.fart-tracker{{{cns}}} .fmo-key-8 { left: 432px; }
+.fart-tracker{{{cns}}} .fmo-key-9 { left: 483px; }
+.fart-tracker{{{cns}}} .fmo-key-10 { left: 534px; }
+.fart-tracker{{{cns}}} .fmo-key-11 { left: 585px; }
+.fart-tracker{{{cns}}} .fmo-pad-1 { left: 24px; }
+.fart-tracker{{{cns}}} .fmo-pad-2 { left: 79px; }
+.fart-tracker{{{cns}}} .fmo-pad-3 { left: 135px; }
+.fart-tracker{{{cns}}} .fmo-pad-4 { left: 190px; }
+.fart-tracker{{{cns}}} .fmo-pad-5 { left: 246px; }
+.fart-tracker{{{cns}}} .fmo-pad-6 { left: 301px; }
+.fart-tracker{{{cns}}} .fmo-pad-7 { left: 357px; }
+.fart-tracker{{{cns}}} .fmo-pad-8 { left: 412px; }
+.fart-tracker{{{cns}}} .fmo-pad-9 { left: 468px; }
+.fart-tracker{{{cns}}} .fmo-pad-10 { left: 523px; }
+.fart-tracker{{{cns}}} .fmo-pad-0 { left: 579px; }
+.fart-tracker{{{cns}}} .fmo-tune {
+    position: absolute;
+    top: 538px;
+    width: 40px;
+    height: 34px;
+    border-radius: 9px;
+    z-index: 25;
+    cursor: pointer;
+}
+.fart-tracker{{{cns}}} .fmo-tune.down { background: rgba(37, 48, 62, 0.35); }
+.fart-tracker{{{cns}}} .fmo-tune.chosen { box-shadow: inset 0 0 0 4px #f0503c; }
+.fart-tracker{{{cns}}} .fmo-tune-0 { left: 24px; width: 80px; }
+.fart-tracker{{{cns}}} .fmo-tune-1 { left: 109px; }
+.fart-tracker{{{cns}}} .fmo-tune-2 { left: 153px; }
+.fart-tracker{{{cns}}} .fmo-tune-3 { left: 197px; }
+.fart-tracker{{{cns}}} .fmo-tune-4 { left: 241px; }
+.fart-tracker{{{cns}}} .fmo-tune-5 { left: 285px; }
+.fart-tracker{{{cns}}} .fmo-tune-6 { left: 329px; }
+.fart-tracker{{{cns}}} .fmo-tune-7 { left: 373px; }
+.fart-tracker{{{cns}}} .fmo-tune-8 { left: 417px; }
+.fart-tracker{{{cns}}} .fmo-tune-9 { left: 461px; }
+.fart-tracker{{{cns}}} .fmo-tune-10 { left: 505px; }
+.fart-tracker{{{cns}}} .fmo-tune-11 { left: 549px; }
+.fart-tracker{{{cns}}} .fmo-tune-12 { left: 593px; }
+.fart-tracker{{{cns}}} .fmo-piano {
+    position: absolute;
+    top: 582px;
+    width: 46px;
+    height: 96px;
+    border-radius: 0 0 8px 8px;
+    z-index: 25;
+    cursor: pointer;
+}
+.fart-tracker{{{cns}}} .fmo-piano.fmo-dark {
+    width: 28px;
+    height: 56px;
+    border-radius: 0 0 6px 6px;
+    background: #25303e;
+    z-index: 26;
+}
+.fart-tracker{{{cns}}} .fmo-piano.lit { background: rgba(255, 160, 40, 0.55); }
+.fart-tracker{{{cns}}} .fmo-piano.fmo-dark.lit { background: #e08a35; }
+.fart-tracker{{{cns}}} .fmo-piano-48 { left: 24px; }
+.fart-tracker{{{cns}}} .fmo-piano-49 { left: 56px; }
+.fart-tracker{{{cns}}} .fmo-piano-50 { left: 70px; }
+.fart-tracker{{{cns}}} .fmo-piano-51 { left: 102px; }
+.fart-tracker{{{cns}}} .fmo-piano-52 { left: 116px; }
+.fart-tracker{{{cns}}} .fmo-piano-53 { left: 162px; }
+.fart-tracker{{{cns}}} .fmo-piano-54 { left: 194px; }
+.fart-tracker{{{cns}}} .fmo-piano-55 { left: 208px; }
+.fart-tracker{{{cns}}} .fmo-piano-56 { left: 240px; }
+.fart-tracker{{{cns}}} .fmo-piano-57 { left: 254px; }
+.fart-tracker{{{cns}}} .fmo-piano-58 { left: 286px; }
+.fart-tracker{{{cns}}} .fmo-piano-59 { left: 300px; }
+.fart-tracker{{{cns}}} .fmo-piano-60 { left: 346px; }
+.fart-tracker{{{cns}}} .fmo-piano-61 { left: 378px; }
+.fart-tracker{{{cns}}} .fmo-piano-62 { left: 392px; }
+.fart-tracker{{{cns}}} .fmo-piano-63 { left: 424px; }
+.fart-tracker{{{cns}}} .fmo-piano-64 { left: 438px; }
+.fart-tracker{{{cns}}} .fmo-piano-65 { left: 484px; }
+.fart-tracker{{{cns}}} .fmo-piano-66 { left: 516px; }
+.fart-tracker{{{cns}}} .fmo-piano-67 { left: 530px; }
+.fart-tracker{{{cns}}} .fmo-piano-68 { left: 562px; }
+.fart-tracker{{{cns}}} .fmo-piano-69 { left: 576px; }
+.fart-tracker{{{cns}}} .fmo-piano-70 { left: 608px; }
+.fart-tracker{{{cns}}} .fmo-piano-71 { left: 622px; }
+.fart-tracker{{{cns}}} .fmo-piano-72 { left: 668px; }

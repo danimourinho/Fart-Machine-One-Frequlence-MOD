@@ -1,0 +1,4 @@
+Frequlence for MOD Dwarf, Duo X and Duo, version 1.0.6 (LV2 2.6)
+SPDX-License-Identifier: GPL-3.0-only
+Ported by HLG Audio Labs. Based on Fart Machine One: https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One
+Recordings are CC0 1.0. Credits: LICENSES.txt inside the plugin bundle.

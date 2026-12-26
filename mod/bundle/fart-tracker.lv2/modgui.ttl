@@ -1,0 +1,16 @@
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+
+<urn:mod-cookbook:fart-tracker>
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-fart-tracker.html> ;
+        modgui:stylesheet <modgui/stylesheet-fart-tracker.css> ;
+        modgui:javascript <modgui/script-fart-tracker.js> ;
+        modgui:screenshot <modgui/screenshot-fart-tracker.png> ;
+        modgui:thumbnail <modgui/thumbnail-fart-tracker.png> ;
+        modgui:brand "HLG Audio Labs" ;
+        modgui:label "Frequlence" ;
+        modgui:monitoredOutputs [ lv2:symbol "hit" ] , [ lv2:symbol "step" ] , [ lv2:symbol "status" ] ,
+                                [ lv2:symbol "note" ] , [ lv2:symbol "signal" ] ;
+    ] .

@@ -1,0 +1,1785 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Hand-kept; tools/check.sh compares it with what DPF generates from the code.
+@prefix atom:  <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap:  <http://usefulinc.com/ns/doap#> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix midi:  <http://lv2plug.in/ns/ext/midi#> .
+@prefix mod:   <http://moddevices.com/ns/mod#> .
+@prefix opts:  <http://lv2plug.in/ns/ext/options#> .
+@prefix pg:    <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix patch: <http://lv2plug.in/ns/ext/patch#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz:   <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix spdx:  <http://spdx.org/rdf/terms#> .
+@prefix unit:  <http://lv2plug.in/ns/extensions/units#> .
+
+<urn:mod-cookbook:fart-tracker>
+    a lv2:InstrumentPlugin, lv2:Plugin, doap:Project ;
+
+    lv2:extensionData opts:interface ;
+
+    lv2:optionalFeature <http://lv2plug.in/ns/lv2core#hardRTCapable> ,
+                        <http://lv2plug.in/ns/ext/buf-size#boundedBlockLength> ,
+                        <http://kx.studio/ns/lv2ext/control-input-port-change-request> ;
+
+    lv2:requiredFeature opts:options ,
+                        <http://lv2plug.in/ns/ext/urid#map> ;
+
+    opts:supportedOption <http://lv2plug.in/ns/ext/buf-size#nominalBlockLength> ,
+                         <http://lv2plug.in/ns/ext/buf-size#maxBlockLength> ,
+                         <http://lv2plug.in/ns/ext/parameters#sampleRate> ;
+
+    lv2:port [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 0 ;
+        lv2:symbol "in" ;
+        lv2:name "In" ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 1 ;
+        lv2:symbol "out_left" ;
+        lv2:name "Out Left" ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 2 ;
+        lv2:symbol "out_right" ;
+        lv2:name "Out Right" ;
+    ] ;
+
+    lv2:port [
+        a lv2:InputPort, atom:AtomPort ;
+        lv2:index 3 ;
+        lv2:name "Events Input" ;
+        lv2:symbol "lv2_events_in" ;
+        rsz:minimumSize 2048 ;
+        atom:bufferType atom:Sequence ;
+        atom:supports midi:MidiEvent ;
+    ] ;
+
+    lv2:port [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 4 ;
+        lv2:name "Instrument" ;
+        lv2:symbol "instrument" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Guitar" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "Bass" ;
+            rdf:value 1 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 5 ;
+        lv2:name "Sensitivity" ;
+        lv2:symbol "sensitivity" ;
+        lv2:default 50 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        unit:unit unit:pc ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 6 ;
+        lv2:name "Dry" ;
+        lv2:symbol "dry" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        unit:unit unit:pc ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 7 ;
+        lv2:name "C" ;
+        lv2:symbol "note_c" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 8 ;
+        lv2:name "C#" ;
+        lv2:symbol "note_cs" ;
+        lv2:default 8 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 9 ;
+        lv2:name "D" ;
+        lv2:symbol "note_d" ;
+        lv2:default 2 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 10 ;
+        lv2:name "D#" ;
+        lv2:symbol "note_ds" ;
+        lv2:default 9 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 11 ;
+        lv2:name "E" ;
+        lv2:symbol "note_e" ;
+        lv2:default 3 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 12 ;
+        lv2:name "F" ;
+        lv2:symbol "note_f" ;
+        lv2:default 4 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 13 ;
+        lv2:name "F#" ;
+        lv2:symbol "note_fs" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 14 ;
+        lv2:name "G" ;
+        lv2:symbol "note_g" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 15 ;
+        lv2:name "G#" ;
+        lv2:symbol "note_gs" ;
+        lv2:default 8 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 16 ;
+        lv2:name "A" ;
+        lv2:symbol "note_a" ;
+        lv2:default 6 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 17 ;
+        lv2:name "A#" ;
+        lv2:symbol "note_as" ;
+        lv2:default 9 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 18 ;
+        lv2:name "B" ;
+        lv2:symbol "note_b" ;
+        lv2:default 7 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Off" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 19 ;
+        lv2:name "C tuning" ;
+        lv2:symbol "tune_c" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 20 ;
+        lv2:name "C# tuning" ;
+        lv2:symbol "tune_cs" ;
+        lv2:default 2 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 21 ;
+        lv2:name "D tuning" ;
+        lv2:symbol "tune_d" ;
+        lv2:default 3 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 22 ;
+        lv2:name "D# tuning" ;
+        lv2:symbol "tune_ds" ;
+        lv2:default 4 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 23 ;
+        lv2:name "E tuning" ;
+        lv2:symbol "tune_e" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 24 ;
+        lv2:name "F tuning" ;
+        lv2:symbol "tune_f" ;
+        lv2:default 6 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 25 ;
+        lv2:name "F# tuning" ;
+        lv2:symbol "tune_fs" ;
+        lv2:default 7 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 26 ;
+        lv2:name "G tuning" ;
+        lv2:symbol "tune_g" ;
+        lv2:default 8 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 27 ;
+        lv2:name "G# tuning" ;
+        lv2:symbol "tune_gs" ;
+        lv2:default 9 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 28 ;
+        lv2:name "A tuning" ;
+        lv2:symbol "tune_a" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 29 ;
+        lv2:name "A# tuning" ;
+        lv2:symbol "tune_as" ;
+        lv2:default 11 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 30 ;
+        lv2:name "B tuning" ;
+        lv2:symbol "tune_b" ;
+        lv2:default 12 ;
+        lv2:minimum 0 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "Original" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "C" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "C#" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "D" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "D#" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "E" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "F" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "F#" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "G" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "G#" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "A" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "A#" ;
+            rdf:value 11 ;
+        ] ,
+        [
+            rdfs:label  "B" ;
+            rdf:value 12 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 31 ;
+        lv2:name "Fart" ;
+        lv2:symbol "fart" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty <http://lv2plug.in/ns/ext/port-props#trigger> ;
+        lv2:portProperty lv2:toggled ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 32 ;
+        lv2:name "Sound" ;
+        lv2:symbol "sound" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:enumeration ;
+        lv2:scalePoint [
+            rdfs:label  "In turn" ;
+            rdf:value 0 ;
+        ] ,
+        [
+            rdfs:label  "TOOT" ;
+            rdf:value 1 ;
+        ] ,
+        [
+            rdfs:label  "TRUMP" ;
+            rdf:value 2 ;
+        ] ,
+        [
+            rdfs:label  "PFFT" ;
+            rdf:value 3 ;
+        ] ,
+        [
+            rdfs:label  "RASPBERRY" ;
+            rdf:value 4 ;
+        ] ,
+        [
+            rdfs:label  "WIND" ;
+            rdf:value 5 ;
+        ] ,
+        [
+            rdfs:label  "FLATULENCE" ;
+            rdf:value 6 ;
+        ] ,
+        [
+            rdfs:label  "BOTTOM BURP" ;
+            rdf:value 7 ;
+        ] ,
+        [
+            rdfs:label  "AIR BISCUIT" ;
+            rdf:value 8 ;
+        ] ,
+        [
+            rdfs:label  "RIPPER" ;
+            rdf:value 9 ;
+        ] ,
+        [
+            rdfs:label  "SBD" ;
+            rdf:value 10 ;
+        ] ,
+        [
+            rdfs:label  "Random" ;
+            rdf:value 11 ;
+        ] ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 33 ;
+        lv2:name "Play" ;
+        lv2:symbol "play" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 34 ;
+        lv2:name "Rec" ;
+        lv2:symbol "rec" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 35 ;
+        lv2:name "Clear loop" ;
+        lv2:symbol "clear" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty <http://lv2plug.in/ns/ext/port-props#trigger> ;
+        lv2:portProperty lv2:toggled ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 36 ;
+        lv2:name "Tempo" ;
+        lv2:symbol "tempo" ;
+        lv2:default 120 ;
+        lv2:minimum 40 ;
+        lv2:maximum 240 ;
+        lv2:portProperty mod:tempoRelatedDynamicScalePoints ;
+        unit:unit [
+            a unit:Unit ;
+            rdfs:label  "BPM" ;
+            unit:symbol "BPM" ;
+            unit:render "%.1f BPM" ;
+        ] ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 37 ;
+        lv2:name "Reverb" ;
+        lv2:symbol "reverb" ;
+        lv2:default 15 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        unit:unit unit:pc ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 38 ;
+        lv2:name "Delay" ;
+        lv2:symbol "delay" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        unit:unit unit:pc ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 39 ;
+        lv2:name "Time" ;
+        lv2:symbol "time" ;
+        lv2:default 240 ;
+        lv2:minimum 80 ;
+        lv2:maximum 500 ;
+        lv2:portProperty mod:tempoRelatedDynamicScalePoints ;
+        unit:unit [
+            a unit:Unit ;
+            rdfs:label  "ms" ;
+            unit:symbol "ms" ;
+            unit:render "%.0f ms" ;
+        ] ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 40 ;
+        lv2:name "Repeats" ;
+        lv2:symbol "repeats" ;
+        lv2:default 25 ;
+        lv2:minimum 0 ;
+        lv2:maximum 70 ;
+        unit:unit unit:pc ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 41 ;
+        lv2:name "Volume" ;
+        lv2:symbol "volume" ;
+        lv2:default 0 ;
+        lv2:minimum -40 ;
+        lv2:maximum 18 ;
+        unit:unit unit:db ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 42 ;
+        lv2:name "Pad" ;
+        lv2:symbol "pad" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 130 ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 43 ;
+        lv2:name "Key" ;
+        lv2:symbol "key" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:ControlPort ;
+        lv2:index 44 ;
+        lv2:name "Hit" ;
+        lv2:symbol "hit" ;
+        lv2:minimum 0 ;
+        lv2:maximum 128000 ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:ControlPort ;
+        lv2:index 45 ;
+        lv2:name "Step" ;
+        lv2:symbol "step" ;
+        lv2:minimum 0 ;
+        lv2:maximum 16 ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:ControlPort ;
+        lv2:index 46 ;
+        lv2:name "Status" ;
+        lv2:symbol "status" ;
+        lv2:minimum 0 ;
+        lv2:maximum 2 ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:ControlPort ;
+        lv2:index 47 ;
+        lv2:name "Note" ;
+        lv2:symbol "note" ;
+        lv2:minimum 0 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:ControlPort ;
+        lv2:index 48 ;
+        lv2:name "Signal" ;
+        lv2:symbol "signal" ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 49 ;
+        lv2:name "Enabled" ;
+        lv2:symbol "lv2_enabled" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:toggled , lv2:integer ;
+        lv2:designation lv2:enabled ;
+    ] ;
+
+    rdfs:comment """Frequlence, based on Fart Machine One. Ported by HLG Audio Labs. Play a guitar or bass, one note at a time, or a MIDI keyboard, and every note sets off its own fart, lower towards C and higher towards B. Choose the sound and tuning for each note, with reverb, delay and a 16-step loop. Fart Machine One is firmware for the M-VAVE FM-1: github.com/adamcharleswilsonmusic-code/Fart-Machine-One""" ;
+
+    mod:brand "HLG Audio Labs" ;
+    mod:label "Frequlence" ;
+
+    doap:name "Frequlence" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+
+    doap:maintainer [
+        foaf:name "HLG Audio Labs" ;
+    ] ;
+
+    lv2:microVersion 6 ;
+    lv2:minorVersion 2 .
