@@ -20,3 +20,5 @@ python3 tools/face_click_test.py bundle/fart-tracker.lv2
 Raise `getVersion()` and `lv2:microVersion` together for every upload, or MOD shows the old version.
 
 The parity test needs the [original firmware](https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One) at commit 5e49a21, which the port was made from.
+
+Licence: GPL-3.0-only, see [`LICENSE.txt`](../LICENSE.txt).
