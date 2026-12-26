@@ -88,5 +88,5 @@ The source, its layout and the tests are described in [`mod/README.md`](mod/READ
 
 ## Licence
 
-GPL-3.0-only, like Fart Machine One ([`LICENSE`](LICENSE)). The HLG logo belongs to HLG Audio Labs. The recordings are CC0 ([sources and creators](mod/docs/SAMPLES-ATTRIBUTION.md)).
+GPL-3.0-only, like Fart Machine One ([`LICENSE.txt`](LICENSE.txt)). The HLG logo belongs to HLG Audio Labs. The recordings are CC0 ([sources and creators](mod/docs/SAMPLES-ATTRIBUTION.md)).
 Other credits: [`LICENSES.txt`](mod/bundle/fart-tracker.lv2/LICENSES.txt). The playbook's tools are MIT.
